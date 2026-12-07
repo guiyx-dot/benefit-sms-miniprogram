@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>权益短信 · 按小程序分流 · 需求说明</title>
+  <style>
+    :root { --bg: #f3f5f7; --ink: #1f1f1f; --sub: #595959; --line: #e6e8eb; --teal: #13c2c2; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 14px; line-height: 1.6; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 20px 64px; }
+    h1 { margin: 0; font-size: 26px; }
+    h2 { margin: 0 0 12px; font-size: 16px; }
+    .lead { margin: 8px 0 0; color: var(--sub); }
+    .card { background: #fff; border-radius: 12px; padding: 18px; margin-top: 16px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { background: #fafafa; color: var(--sub); font-weight: 550; }
+    ol { margin: 8px 0 0; padding-left: 20px; }
+    li { margin: 6px 0; }
+    .flow { display: flex; flex-direction: column; align-items: center; padding: 8px 0 4px; }
+    .pill, .box, .out { border-radius: 8px; text-align: center; }
+    .pill { padding: 6px 22px; border: 1px solid #d9d9d9; background: #fafafa; border-radius: 20px; font-size: 13px; }
+    .box { min-width: 220px; padding: 10px 18px; border: 1px solid var(--line); background: #fff; font-weight: 550; }
+    .down { height: 22px; color: var(--teal); font-size: 16px; line-height: 22px; }
+    .diamond { width: 148px; height: 148px; display: flex; align-items: center; justify-content: center; }
+    .diamond span { width: 104px; height: 104px; transform: rotate(45deg); border: 1px solid var(--teal); background: #f7fffe; display: flex; align-items: center; justify-content: center; }
+    .diamond b { transform: rotate(-45deg); width: 92px; font-weight: 550; font-size: 13px; line-height: 1.35; text-align: center; }
+    .stem { width: 2px; height: 16px; background: var(--teal); }
+    .fork, .subfork { position: relative; display: grid; grid-template-columns: 1fr 1fr; width: min(760px, 100%); }
+    .fork { gap: 48px; }
+    .subfork { gap: 20px; width: 100%; }
+    .fork::before, .subfork::before { content: ""; position: absolute; top: 0; left: 25%; width: 50%; height: 2px; background: var(--teal); }
+    .col { display: flex; flex-direction: column; align-items: center; }
+    .arrow { width: 2px; height: 26px; background: var(--teal); position: relative; }
+    .arrow::after { content: ""; position: absolute; left: 50%; bottom: -1px; transform: translateX(-50%); border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 7px solid var(--teal); }
+    .tag { margin: 4px 0; font-size: 12px; font-weight: 650; line-height: 1; }
+    .tag.no { color: #8c8c8c; }
+    .tag.yes { color: #08979c; }
+    .out { min-width: 180px; margin-top: 8px; padding: 12px 14px; border: 1px solid #b5f5ec; background: #f7fffe; }
+    .out small { display: block; color: var(--sub); font-size: 12px; }
+    .out b { font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>权益短信 · 按小程序分流</h1>
+    <p class="lead">发放权益时仍给用户发一条短信。三个小程序同时存在时，按用户所在商户决定这条短信引导去哪一个。</p>
+
+    <section class="card">
+      <h2>三个小程序</h2>
+      <table>
+        <thead><tr><th>小程序</th><th>小程序名称</th><th>短信内容</th></tr></thead>
+        <tbody>
+          <tr><td>原有小程序</td><td>支车宝</td><td>后续由运营提供</td></tr>
+          <tr><td>积分商城小程序</td><td>会员积分商城</td><td>后续由运营提供</td></tr>
+          <tr><td>连续劳务小程序</td><td>支车宝-连续劳务</td><td>后续由运营提供</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>判断流程</h2>
+      <div class="flow">
+        <div class="pill">开始</div>
+        <div class="down">↓</div>
+        <div class="box">判定用户所在商户</div>
+        <div class="down">↓</div>
+        <div class="diamond"><span><b>该商户是否引入新小程序</b></span></div>
+        <div class="stem"></div>
+        <div class="fork">
+          <div class="col">
+            <div class="stem"></div>
+            <div class="tag no">否</div>
+            <div class="arrow"></div>
+            <div class="out"><small>短信引导</small><b>支车宝</b></div>
+          </div>
+          <div class="col">
+            <div class="stem"></div>
+            <div class="tag yes">是</div>
+            <div class="arrow"></div>
+            <div class="diamond"><span><b>发放权益是否为连续劳务</b></span></div>
+            <div class="stem"></div>
+            <div class="subfork">
+              <div class="col">
+                <div class="stem"></div>
+                <div class="tag yes">是</div>
+                <div class="arrow"></div>
+                <div class="out"><small>短信引导</small><b>支车宝-连续劳务</b></div>
+              </div>
+              <div class="col">
+                <div class="stem"></div>
+                <div class="tag no">否</div>
+                <div class="arrow"></div>
+                <div class="out"><small>短信引导</small><b>会员积分商城</b></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>规则</h2>
+      <table>
+        <thead><tr><th>顺序</th><th>判断</th><th>结果</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>用户所在商户</td><td>先定是哪一个商户，再往下判</td></tr>
+          <tr><td>2</td><td>该商户没有引入新小程序</td><td>短信引导支车宝</td></tr>
+          <tr><td>3</td><td>该商户引入了新小程序，且本次发放是连续劳务</td><td>短信引导支车宝-连续劳务</td></tr>
+          <tr><td>4</td><td>该商户引入了新小程序，且本次发放不是连续劳务</td><td>短信引导会员积分商城</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>判断口径</h2>
+      <ol>
+        <li>商户是否引入新小程序，优先按后续逐步开放的新版本内容判断。也可以用现有的短信组配置，手动创建不同短信分组来判断。</li>
+        <li>发放权益是否为连续劳务，按发放时导入的业务场景判断。</li>
+        <li>微信服务号的短信走同一套。</li>
+      </ol>
+    </section>
+  </div>
+</body>
+</html>
